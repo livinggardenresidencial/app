@@ -58,7 +58,7 @@ window.DADOS = {
     { nome: "Rafael Silva de Sousa", cargo: "Porteiro noturno", foto: "docs/fotos/rafael-silva-de-sousa.jpg" },
     { nome: "Alonso Oliveira", cargo: "Vigilante", foto: "docs/fotos/alonso-oliveira.jpg" },
     { nome: "Sérgio Eduardo Vieira Rodrigues", cargo: "Porteiro noturno", foto: "docs/fotos/sergio-eduardo-vieira-rodrigues.jpg" },
-    { nome: "Aécio Soares da Silva", cargo: "", foto: "docs/fotos/aecio-soares-da-silva.jpg" },   /* cargo a informar */
+    { nome: "Aécio Soares da Silva", cargo: "Ronda", foto: "docs/fotos/aecio-soares-da-silva.jpg" },
     { nome: "Manuel Genilson Lucas da Silva", cargo: "ASG", foto: "docs/fotos/manuel-genilson-lucas-da-silva.jpg" },
     { nome: "Anderson Furtado da Silva", cargo: "Porteiro diurno", foto: "docs/fotos/anderson-furtado-da-silva.jpg" },
     { nome: "Carlos André Rodrigues", cargo: "Administração", foto: "docs/fotos/carlos-andre-rodrigues.jpg", whatsapp: "+55 85 9160-5055" }
