@@ -17,8 +17,8 @@ window.DADOS = {
   ] },
 
   gestao: {
-    sindico:    { nome: "Carlos Frederico", unidade: "Apto 1201 · Torre Frutos",   tel: "(85) 98118-2225" },
-    subsindico: { nome: "Olavo Pimentel",   unidade: "Apto 1201 · Torre Árvores",  tel: "(85) 9807-1414" },
+    sindico:    { nome: "Carlos Frederico", unidade: "Apto 1201 · Torre Frutos",   tel: "(85) 9807-1414" },
+    subsindico: { nome: "Olavo Pimentel",   unidade: "Apto 1201 · Torre Árvores",  tel: "(85) 98118-2225" },
     conselho: [
       { nome: "Alexandre",   unidade: "Apto 1402 · Torre Frutos" },
       { nome: "Tom Brandão", unidade: "Apto 1002 · Torre Árvores" },
