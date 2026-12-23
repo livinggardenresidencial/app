@@ -249,6 +249,31 @@ body.sem-conexao .lg-banner-off{display:block}
 .lg-item{padding:14px 0;border-top:1px solid var(--borda)}.lg-item:first-of-type{border-top:0;padding-top:4px}
 .lg-item h3{font-family:var(--f-titulo);font-size:21px;font-weight:600;margin:0 0 4px;line-height:1.15}
 .lg-item p{margin:0 0 8px;color:var(--txt2);font-size:14px;line-height:1.45}
+mark{background:rgba(150,198,66,.45);color:inherit;border-radius:3px;padding:0 1px}
+.lg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.lg-chip{border:1px solid var(--marca-borda);background:var(--marca-fundo);color:var(--marca);border-radius:99px;padding:7px 13px;font:600 13px var(--f-corpo,inherit);cursor:pointer}
+.lg-lide{font-family:var(--f-titulo);font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--txt)}
+.lg-art{padding:18px 0;border-top:1px solid var(--borda);scroll-margin-top:80px}.lg-art:first-of-type{border-top:0}
+.lg-art .topo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lg-art .num{font-family:var(--f-titulo);font-size:30px;font-weight:700;color:var(--marca);line-height:1}
+.lg-art .ac{display:flex;gap:6px}
+.lg-mini{border:1px solid var(--marca-borda);background:transparent;color:var(--marca);border-radius:99px;padding:5px 11px;font:600 12px var(--f-corpo,inherit);cursor:pointer}
+.lg-art .c{font-size:12px;color:var(--txt2);margin:4px 0 10px}
+.lg-art .txt p{margin:0 0 9px;font-size:16px;line-height:1.62}
+.lg-art .txt .ali{display:grid;grid-template-columns:22px 1fr;gap:4px;margin-left:4px}.lg-art .txt .ali b{color:var(--marca)}
+.lg-art .txt .par{margin-left:10px;padding-left:12px;border-left:3px solid var(--marca-borda);color:var(--txt2)}
+.lg-h2{font-family:var(--f-titulo);font-size:26px;font-weight:600;margin:0 0 6px;line-height:1.15}
+.lg-nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.lg-cap{border-top:1px solid var(--borda)}.lg-cap:first-of-type{border-top:0}
+.lg-cap summary{list-style:none;cursor:pointer;padding:14px 22px 14px 0;position:relative}.lg-cap summary::-webkit-details-marker{display:none}
+.lg-cap summary::after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:22px;color:var(--marca);transition:transform .2s}
+.lg-cap[open] summary::after{transform:translateY(-50%) rotate(-90deg)}
+.lg-cap summary b{display:block;font-family:var(--f-titulo);font-size:21px;font-weight:600;line-height:1.15}
+.lg-cap summary small{color:var(--txt2);font-size:12.5px}
+.lg-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--borda);background:var(--painel);color:var(--txt);border-radius:12px;padding:11px 14px;margin:0 0 8px;font:500 14px var(--f-corpo,inherit);cursor:pointer}
+.lg-sub span{color:var(--marca);font-size:12px;font-weight:600;white-space:nowrap}
+.lg-alt{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--marca-fundo);border:1px solid var(--marca-borda);font-size:13px;color:var(--txt2)}.lg-alt b{color:var(--marca)}.lg-alt.rev{background:rgba(160,40,30,.08);border-color:rgba(160,40,30,.35)}.lg-alt.rev b{color:#A0281E}
+.lg-orig{margin-top:6px}.lg-orig summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--marca)}.lg-orig .txt{margin-top:8px;padding-left:10px;border-left:3px solid var(--borda);color:var(--txt2)}.rev-txt{font-style:italic;color:var(--txt2)}
 .lg-faixa-aviso{display:flex;gap:10px;align-items:center;border:1px dashed var(--marca-borda);background:var(--marca-fundo);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--txt2)}
 .lg-faixa-aviso b{color:var(--marca)}
 </style>
@@ -273,6 +298,7 @@ body.sem-conexao .lg-banner-off{display:block}
 <main id="app" class="lg-env"></main>
 
 <script src="dados.js"></script>
+<script src="regimento.js"></script>
 <script>
 (function(){
 'use strict';
@@ -393,7 +419,7 @@ function arquivoBtn(d,rot){
   return '<span class="lg-selo">Documento em preparação</span>';
 }
 function telaVisao(){
-  return topo('Residencial Living Garden','Visão','Geral')+aviso()+
+  return topo('Living Garden Residencial · Eng. Luciano Cavalcante','Visão','Geral')+aviso()+
   '<section class="lg-bloco lg-destaque"><div class="lg-figura"><img src="'+IMG.hero+'" alt=""></div>'+
    '<div class="corpo"><h2>O condomínio, no celular</h2><p>Convenção, Regimento, atas e informações do dia a dia, em um só lugar.</p>'+
    '<div class="lg-acoes-linha"><button class="lg-btn principal" data-ir="#/regimento">'+svg('doc')+'Regimento Interno</button><button class="lg-btn" data-ir="#/reformas">Reformas</button></div></div></section>'+
@@ -456,9 +482,100 @@ function telaReformas(){
      (r.progresso!=null?'<div class="lg-prog"><i style="width:'+p+'%"></i></div><p class="lg-nota" style="margin:0">'+p+'% concluído'+(r.previsao?' · previsão: '+esc(r.previsao):'')+'</p>':(r.previsao?'<p class="lg-nota" style="margin:0">Previsão: '+esc(r.previsao)+'</p>':''))+'</div>'}).join('')
    :vazio('Nenhuma obra em andamento','Quando houver reformas ou melhorias, elas aparecem aqui com a situação e a previsão.'))+'</section>';
 }
+function norm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function rxTermo(t){var m={a:'aáàâãä',e:'eéèêë',i:'iíìîï',o:'oóòôõö',u:'uúùûü',c:'cç'};
+  return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[aeiouc]/gi,function(c){var k=m[c.toLowerCase()];return '['+k+k.toUpperCase()+']'})}
+var REGS={q:'',cap:-1,sec:-1,n:0};
+var SINON=[['fumar','fumo','fume','cigarro','tabaco','fumante'],['barulho','ruido','som','sons','silencio','sossego','musica'],['animal','animais','pet','cachorro','gato','tutor'],
+ ['mudanca','mudancas','caminhao'],['obra','obras','reforma','reformas'],['piscina','piscinas','deck'],['lixo','coleta','entulho','detritos'],['vaga','vagas','garagem','estacionamento'],
+ ['festa','festas','salao','gourmet','evento','eventos'],['multa','multas','penalidade','penalidades','infracao','advertencia'],['visita','visitas','visitante','visitantes','convidado','convidados'],
+ ['varanda','sacada','janela','janelas'],['crianca','criancas','menor','menores','kids'],['academia','fitness'],['alugar','aluguel','locacao','locatario','inquilino'],['elevador','elevadores']];
+function grupo(t){for(var i=0;i<SINON.length;i++){if(SINON[i].indexOf(t)>-1||SINON[i].some(function(x){return x.length>3&&t.length>3&&(x.indexOf(t)===0||t.indexOf(x)===0)}))return SINON[i]}return [t]}
+var REGIDX=null;
+function regIndice(){
+  if(REGIDX)return REGIDX; var caps=[];
+  (window.REGIMENTO||[]).forEach(function(a){
+    var c=caps.filter(function(x){return x.nome===a.cap})[0]; if(!c){c={nome:a.cap,secoes:[],arts:[]};caps.push(c)}
+    c.arts.push(a.n);
+    if(a.secao){var sc=c.secoes.filter(function(x){return x.nome===a.secao})[0]; if(!sc){sc={nome:a.secao,arts:[]};c.secoes.push(sc)} sc.arts.push(a.n)}
+  });
+  return REGIDX=caps;
+}
+function faixa(arr){return arr.length?(arr[0]===arr[arr.length-1]?'Art. '+arr[0]:'Arts. '+arr[0]+' a '+arr[arr.length-1]):''}
+var ALT=null;
+function alteracao(n){if(!ALT){ALT={};(D.alteracoes||[]).forEach(function(x){ALT[x.art]=x})}return ALT[n]||null}
+function textoVigente(a){var x=alteracao(a.n);return x&&x.tipo==='altera'&&x.texto?x.texto:a.p}
+function artHTML(a,rx){
+  function hl(t){t=esc(t);return rx?t.replace(rx,'<mark>$1</mark>'):t}
+  var alt=alteracao(a.n), vig=textoVigente(a);
+  function corpo(arr){return arr.map(function(p){
+    var m=p.match(/^([a-z])\)\s*(.*)$/);
+    if(m)return '<p class="ali"><b>'+m[1]+')</b><span>'+hl(m[2])+'</span></p>';
+    if(/^(§|Parágrafo)/.test(p))return '<p class="par">'+hl(p)+'</p>';
+    return '<p>'+hl(p)+'</p>';}).join('')}
+  var selo='',orig='';
+  if(alt){
+    selo='<div class="lg-alt '+(alt.tipo==='revoga'?'rev':'')+'"><b>'+(alt.tipo==='revoga'?'Revogado':'Redação alterada')+'</b> · '+esc(alt.em||'')+(alt.nota?'<br>'+esc(alt.nota):'')+'</div>';
+    orig='<details class="lg-orig"><summary>Ver a redação original</summary><div class="txt">'+a.p.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div></details>';
+  }
+  var ps=alt&&alt.tipo==='revoga'?'<p class="rev-txt">Este artigo foi revogado.</p>':corpo(vig);
+  return '<article class="lg-art" id="art-'+a.n+'"><div class="topo"><span class="num">Art. '+a.n+'</span>'+
+   '<span class="ac"><button class="lg-mini" data-acao="reg-copiar" data-n="'+a.n+'">Copiar</button><button class="lg-mini" data-acao="reg-comp" data-n="'+a.n+'">Compartilhar</button></span></div>'+
+   '<div class="c">'+esc(a.secao||a.cap)+'</div>'+selo+'<div class="txt">'+ps+'</div>'+orig+'</article>';
+}
+function telaRegimento(){
+  var d=(D.documentos||{}).regimento||{}, n=(window.REGIMENTO||[]).length, caps=regIndice().length;
+  var chips=['fumar','animais','barulho','mudança','obras','piscina','visitantes','garagem','multa','salão de festas'];
+  return topo('Documentos','Regimento','Interno')+aviso()+
+  '<div class="lg-faixa-aviso" style="background:rgba(176,112,24,.10);border-color:rgba(176,112,24,.45)"><b style="color:#8A5A12">Atenção</b><span>Este é o texto do Regimento original. As alterações aprovadas em assembleias posteriores ainda estão sendo incorporadas; quando um artigo tiver sido alterado, isso aparecerá marcado.</span></div>'+
+  '<section class="lg-bloco lg-leitor"><div class="lg-cab"><p class="lg-rot">Leitura do texto oficial</p></div>'+
+   '<p class="lg-lide">Regras de convivência e de uso das áreas comuns do Living Garden Residencial.</p>'+
+   '<p class="lg-nota" style="margin:0">'+n+' artigos · '+caps+' capítulos'+(d.arquivo?' · <a href="'+esc(d.arquivo)+'" target="_blank" rel="noopener">PDF original</a>':'')+'</p></section>'+
+  '<section class="lg-bloco lg-busca"><label class="lg-campo" style="margin-bottom:10px"><span>Pesquisar no Regimento</span><input id="reg-q" type="search" placeholder="Ex.: fumar na varanda, mudança, piscina" autocomplete="off" value="'+esc(REGS.q)+'"></label>'+
+   '<div class="lg-chips">'+chips.map(function(c){return '<button class="lg-chip" data-acao="reg-chip" data-q="'+c+'">'+c+'</button>'}).join('')+'</div>'+
+   '<label class="lg-campo" style="margin:0"><span>Ir direto ao artigo nº</span><input id="reg-n" type="number" inputmode="numeric" min="1" max="194" placeholder="Ex.: 124"></label></section>'+
+  '<div id="reg-corpo"></div>';
+}
+function regCorpo(){
+  var out=document.getElementById('reg-corpo'); if(!out)return;
+  var R=window.REGIMENTO||[], idx=regIndice(), termos=norm(REGS.q).split(/\s+/).filter(function(t){return t.length>1});
+  function voltar(){return '<button class="lg-btn discreto" data-acao="reg-ind" style="margin:0 0 10px">‹ Índice</button>'}
+  if(termos.length){
+    var grupos=termos.map(grupo);
+    var lista=R.filter(function(a){var t=norm(textoVigente(a).join(' ')+' '+a.secao);return grupos.every(function(g){return g.some(function(x){return t.indexOf(x)>-1})})});
+    var parcial=false;
+    if(!lista.length&&grupos.length>1){parcial=true;lista=R.filter(function(a){var t=norm(textoVigente(a).join(' ')+' '+a.secao);return grupos.some(function(g){return g.some(function(x){return t.indexOf(x)>-1})})})}
+    var todos=[];grupos.forEach(function(g){g.forEach(function(x){if(todos.indexOf(x)<0)todos.push(x)})});
+    var rx=new RegExp('('+todos.map(rxTermo).join('|')+')','gi'), max=40;
+    out.innerHTML='<section class="lg-bloco">'+(lista.length?'<p class="lg-nota" style="margin:0 0 4px">'+(parcial?'Nenhum artigo reúne todas as palavras. Mostrando os que têm alguma delas. ':'')+lista.length+(lista.length===1?' artigo encontrado':' artigos encontrados')+' · inclui palavras parecidas'+(lista.length>max?' · mostrando os '+max+' primeiros':'')+'</p>'+lista.slice(0,max).map(function(a){return artHTML(a,rx)}).join(''):vazio('Nada encontrado','Tente outra palavra ou consulte o índice.'))+'</section>';
+    return;
+  }
+  if(REGS.n){
+    var a=R.filter(function(x){return x.n===REGS.n})[0];
+    if(!a){out.innerHTML='<section class="lg-bloco">'+vazio('Artigo '+REGS.n+' não consta','Este número não existe no texto do Regimento. Tente outro.')+'</section>';return}
+    var i=R.indexOf(a), ant=R[i-1], prox=R[i+1];
+    out.innerHTML='<section class="lg-bloco">'+voltar()+artHTML(a,null)+
+     '<div class="lg-nav">'+(ant?'<button class="lg-btn" data-acao="reg-ir" data-n="'+ant.n+'">‹ Art. '+ant.n+'</button>':'<span></span>')+(prox?'<button class="lg-btn" data-acao="reg-ir" data-n="'+prox.n+'">Art. '+prox.n+' ›</button>':'')+'</div></section>';
+    return;
+  }
+  if(REGS.cap>=0){
+    var c=idx[REGS.cap], sc=REGS.sec>=0?c.secoes[REGS.sec]:null, nums=sc?sc.arts:c.arts;
+    out.innerHTML='<section class="lg-bloco">'+voltar()+'<p class="lg-rot" style="margin:0 0 2px">'+esc(c.nome)+'</p>'+(sc?'<h2 class="lg-h2">'+esc(sc.nome.replace(/^Se[çc][ãa]o\s+[IVX]+\s*[–-]\s*/,''))+'</h2>':'')+
+     R.filter(function(a){return nums.indexOf(a.n)>-1}).map(function(a){return artHTML(a,null)}).join('')+'</section>';
+    return;
+  }
+  out.innerHTML='<section class="lg-bloco"><div class="lg-cab"><p class="lg-rot">Índice</p></div>'+idx.map(function(c,ci){
+    return '<details class="lg-cap"><summary><b>'+esc(c.nome.replace(/^Cap[ií]tulo\s+[IVX]+\s*[–-]\s*/,''))+'</b><small>'+esc(c.nome.match(/^Cap[ií]tulo\s+[IVX]+/)[0])+' · '+faixa(c.arts)+'</small></summary>'+
+     '<button class="lg-sub" data-acao="reg-cap" data-c="'+ci+'" data-s="-1">Ler o capítulo inteiro<span>'+c.arts.length+' arts.</span></button>'+
+     c.secoes.map(function(sc,si){return '<button class="lg-sub" data-acao="reg-cap" data-c="'+ci+'" data-s="'+si+'">'+esc(sc.nome)+'<span>'+faixa(sc.arts)+'</span></button>'}).join('')+'</details>'}).join('')+'</section>';
+}
+function regTexto(n){
+  var a=(window.REGIMENTO||[]).filter(function(x){return x.n===+n})[0]; if(!a)return '';
+  var x=alteracao(a.n);return 'Art. '+a.n+'. '+textoVigente(a).join('\n')+'\n\n— Regimento Interno do Living Garden Residencial'+(x?' ('+(x.tipo==='revoga'?'revogado':'redação alterada')+' em '+x.em+')':'');
+}
 function telaSecao(id){
   if(id==='convencao')return telaDoc('convencao','Convenção','','O documento que rege o condomínio.');
-  if(id==='regimento')return telaDoc('regimento','Regimento','Interno','Regras de convivência e de uso das áreas comuns.');
+  if(id==='regimento')return telaRegimento();
   if(id==='atas')return telaAtas();
   if(id==='funcionarios')return telaFuncionarios();
   if(id==='torres')return telaTorres();
@@ -473,10 +590,11 @@ function telaSecao(id){
 function rota(){return (location.hash||'#/').replace(/^#/,'')||'/'}
 function render(){
   var r=rota(), app=document.getElementById('app');
-  var id=r.replace(/^\//,'');
+  var id=r.replace(/^\//,'').split('/')[0];
   app.innerHTML=(id&&MENU.filter(function(x){return x.id===id})[0])?telaSecao(id):telaVisao();
   document.body.classList.remove('na-entrada');
   montarMenus();
+  if(document.getElementById('reg-corpo')){var xn=r.split('/')[2];if(xn&&+xn){REGS.n=+xn;REGS.q=''}regCorpo()}
   window.scrollTo(0,0);
   var it=MENU.filter(function(x){return x.id===id})[0];
   document.title=it?it.nome+' · Living Garden':'Living Garden App';
@@ -504,6 +622,20 @@ document.addEventListener('click',function(e){
   if(ir){fecharMenu();if(location.hash===ir){render()}else{location.hash=ir}return}
   if(ac==='instalar'){fecharMenu();instalar()}
   else if(ac==='fechar-menu'){fecharMenu()}
+  else if(ac==='reg-chip'){REGS.q=el.getAttribute('data-q');REGS.n=0;var qi=document.getElementById('reg-q');qi.value=REGS.q;document.getElementById('reg-n').value='';regCorpo();document.getElementById('reg-corpo').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ac==='reg-ind'){REGS.cap=-1;REGS.sec=-1;REGS.n=0;REGS.q='';document.getElementById('reg-q').value='';document.getElementById('reg-n').value='';regCorpo();document.getElementById('reg-corpo').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ac==='reg-cap'){REGS.cap=+el.getAttribute('data-c');REGS.sec=+el.getAttribute('data-s');REGS.n=0;regCorpo();document.getElementById('reg-corpo').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ac==='reg-ir'){REGS.n=+el.getAttribute('data-n');regCorpo();document.getElementById('reg-corpo').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(ac==='reg-copiar'||ac==='reg-comp'){
+    var tx=regTexto(el.getAttribute('data-n')), ant=el.textContent;
+    function ok(){el.textContent='Copiado ✓';setTimeout(function(){el.textContent=ant},1600)}
+    if(ac==='reg-comp'&&navigator.share){navigator.share({text:tx}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(ok,function(){})}
+  }
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='reg-q'){REGS.q=e.target.value;REGS.n=0;document.getElementById('reg-n').value='';regCorpo()}
+  else if(e.target.id==='reg-n'){REGS.n=parseInt(e.target.value,10)||0;if(REGS.n){REGS.q='';document.getElementById('reg-q').value=''}regCorpo()}
 });
 document.getElementById('btn-menu').addEventListener('click',abrirMenu);
 document.getElementById('fundo-gaveta').addEventListener('click',fecharMenu);

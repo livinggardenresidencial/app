@@ -9,7 +9,7 @@ window.DADOS = {
 
   documentos: {
     convencao: { titulo: "Convenção do Condomínio",  arquivo: null, atualizado: "" },
-    regimento: { titulo: "Regimento Interno",        arquivo: null, atualizado: "" }
+    regimento: { titulo: "Regimento Interno",        arquivo: "docs/regimento-interno.pdf", atualizado: "" }
   },
 
   /* data no formato AAAA-MM-DD; a lista aparece da mais nova para a mais antiga */
@@ -32,6 +32,13 @@ window.DADOS = {
     { nome: "Espaço Pet",  descricao: "", horario: "", regras: "" },
     { nome: "Academia",    descricao: "", horario: "", regras: "" }
   ],
+
+  /* ALTERAÇÕES DO REGIMENTO aprovadas em assembleia (texto vigente).
+     tipo "altera": informe o novo texto, um item por parágrafo/alínea.
+     tipo "revoga": o artigo aparece como revogado.  Exemplo:
+     { art: 81, tipo: "altera", em: "AGE de 17/06/2025", nota: "", texto: ["Novo caput...", "a) ...", "§1º ..."] },
+     { art: 99, tipo: "revoga", em: "AGO de 10/03/2024" } */
+  alteracoes: [],
 
   /* situacao: "Planejada", "Em andamento" ou "Concluída". progresso: 0 a 100. */
   reformas: [
