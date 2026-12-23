@@ -7,6 +7,15 @@
    ============================================================ */
 window.DADOS = {
 
+  /* Acesso (barreira leve): login = número do apartamento, senha = nome da torre.
+     andares / aptosPorAndar definem quais apartamentos são aceitos (ex.: 101 a 1702).
+     Para abrir o app sem login, deixe  torres: [].
+     ATENÇÃO: não é segurança real; o conteúdo continua público no repositório. */
+  acesso: { torres: [
+    { nome: "Árvores", senha: "arvores", andares: 17, aptosPorAndar: 2 },
+    { nome: "Frutos",  senha: "frutos",  andares: 17, aptosPorAndar: 3 }
+  ] },
+
   documentos: {
     convencao: { titulo: "Convenção do Condomínio",  arquivo: null, atualizado: "" },
     regimento: { titulo: "Regimento Interno",        arquivo: "docs/regimento-interno.pdf", atualizado: "" }
