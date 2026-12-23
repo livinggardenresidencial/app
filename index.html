@@ -222,6 +222,12 @@ body.sem-conexao .lg-banner-off{display:block}
 .lg-bloco h3{margin-bottom:6px}
 .lg-modo-adm{display:inline-flex;margin-left:6px}
 #instalar-ios{display:none}
+@media (max-width:480px){
+  .lg-linha{grid-template-columns:28px 1fr 12px;gap:2px 10px}
+  .lg-linha .ic{grid-row:1 / span 2}
+  .lg-linha .d{grid-column:2;grid-row:2;padding-left:0;border-left:0;font-size:12.5px}
+  .lg-linha .s{grid-column:3;grid-row:1 / span 2}
+}
 @media (min-width:960px){
   body{padding-left:290px}
   .lg-menu-lateral{display:block;position:fixed;left:0;top:66px;bottom:0;width:290px;background:var(--painel);border-right:1px solid var(--borda);overflow-y:auto;padding:18px 16px;z-index:20}
@@ -230,6 +236,7 @@ body.sem-conexao .lg-banner-off{display:block}
   .lg-btn-menu{display:none}
   .lg-env{max-width:760px}
   .lg-menu-lateral .lg-linha .d{display:none} .lg-menu-lateral .lg-linha{grid-template-columns:28px 1fr 12px}
+  body.na-entrada{padding-left:0} body.na-entrada .lg-menu-lateral{display:none} body.na-entrada .lg-barra{margin-left:0}
 }
 </style>
 </head>
@@ -383,8 +390,8 @@ function telaEntrada(){
   return topo('Bem-vindo','Entrar no','Living Garden')+
   '<section class="lg-bloco"><div class="lg-cab"><p class="lg-rot">Acesso do morador</p></div>'+
    '<label class="lg-campo"><span>Torre</span><select id="f-torre">'+opts+'</select></label>'+
-   '<label class="lg-campo"><span>Unidade</span><input id="f-unid" inputmode="numeric" placeholder="1202" autocomplete="off"></label>'+
-   '<label class="lg-campo"><span>Código da unidade</span><input id="f-cod" type="password" placeholder="Código recebido da administração" autocomplete="off"></label>'+
+   '<label class="lg-campo"><span>Unidade</span><input id="f-unid" name="lg-unidade" inputmode="numeric" placeholder="1202" autocomplete="off"></label>'+
+   '<label class="lg-campo"><span>Código da unidade</span><input id="f-cod" type="text" name="lg-codigo-unidade" style="-webkit-text-security:disc" placeholder="Código recebido da administração" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'+
    '<button class="lg-btn principal" data-acao="entrar" style="width:100%">Entrar</button>'+
    '<div id="msg-entrada"></div>'+
   '</section>'+
@@ -456,6 +463,7 @@ function render(){
   else if(r==='/'){html=telaVisao()}
   else{var m=MENU.filter(function(x){return '/'+x.id===r})[0];html=m?telaEmBreve(m,false):telaVisao()}
   app.innerHTML=html;
+  document.body.classList.toggle('na-entrada',!!html&&html.indexOf('id="f-unid"')>-1);
   montarMenus();
   window.scrollTo(0,0);
   document.title=(r==='/admin'||r.indexOf('/adm/')===0?'Administração':'Living Garden App');
