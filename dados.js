@@ -16,6 +16,29 @@ window.DADOS = {
     { nome: "Frutos",  senha: "frutos",  andares: 17, aptosPorAndar: 3 }
   ] },
 
+  gestao: {
+    sindico:    { nome: "Carlos Frederico", unidade: "Apto 1201 · Torre Frutos",   tel: "(85) 98118-2225" },
+    subsindico: { nome: "Olavo Pimentel",   unidade: "Apto 1201 · Torre Árvores",  tel: "(85) 9807-1414" },
+    conselho: [
+      { nome: "Alexandre",   unidade: "Apto 1402 · Torre Frutos" },
+      { nome: "Tom Brandão", unidade: "Apto 1002 · Torre Árvores" },
+      { nome: "Afonso",      unidade: "Apto 401 · Torre Frutos" }
+    ],
+    contatos: {
+      email: "livinggardenresidencial@gmail.com",
+      cnpj: "49.240.712/0001-77",
+      pix: "49.240.712/0001-77", pixTipo: "chave CNPJ",
+      whatsappAdm: "+55 85 9160-5055"
+    }
+  },
+
+  /* Contratados: preencha nome, tel (opcional) e obs (ex.: dias de atendimento). */
+  contratados: [
+    { funcao: "Advogado",   nome: "", tel: "", obs: "" },
+    { funcao: "Jardineiro", nome: "", tel: "", obs: "" },
+    { funcao: "Piscineiro", nome: "", tel: "", obs: "" }
+  ],
+
   documentos: {
     convencao: { titulo: "Convenção do Condomínio",  arquivo: null, atualizado: "" },
     regimento: { titulo: "Regimento Interno",        arquivo: "docs/regimento-interno.pdf", atualizado: "" }
@@ -26,9 +49,20 @@ window.DADOS = {
     { data: "2025-06-17", titulo: "Assembleia Geral Extraordinária — 17/06/2025", resumo: "", arquivo: null }
   ],
 
-  /* foto: "docs/fotos/nome.jpg" (opcional). Sem foto, aparecem as iniciais. */
+  /* foto: "docs/fotos/nome.jpg" (opcional; cargo ASG = Auxiliar de Serviços Gerais). Sem foto, aparecem as iniciais. */
   funcionarios: [
-    /* { nome: "Nome Sobrenome", cargo: "Porteiro", foto: null }, */
+    { nome: "Jean Carlos", cargo: "ASG", foto: "docs/fotos/jean-carlos.jpg" },
+    { nome: "Francisco Marcos", cargo: "ASG", foto: "docs/fotos/francisco-marcos.jpg" },
+    { nome: "Gilmario Ferreira Lima", cargo: "Ronda", foto: "docs/fotos/gilmario-ferreira-lima.jpg" },
+    { nome: "Wladson Gondim da Silva", cargo: "Porteiro diurno", foto: "docs/fotos/wladson-gondim-da-silva.jpg" },
+    { nome: "Rafael Silva de Sousa", cargo: "Porteiro noturno", foto: "docs/fotos/rafael-silva-de-sousa.jpg" },
+    { nome: "Alonso Oliveira", cargo: "Vigilante", foto: "docs/fotos/alonso-oliveira.jpg" },
+    { nome: "Sérgio Eduardo Vieira Rodrigues", cargo: "Porteiro noturno", foto: "docs/fotos/sergio-eduardo-vieira-rodrigues.jpg" },
+    { nome: "Aécio Soares da Silva", cargo: "", foto: "docs/fotos/aecio-soares-da-silva.jpg" },   /* cargo a informar */
+    { nome: "Manuel Genilson Lucas da Silva", cargo: "ASG", foto: "docs/fotos/manuel-genilson-lucas-da-silva.jpg" },
+    { nome: "Anderson Furtado da Silva", cargo: "Porteiro diurno", foto: "docs/fotos/anderson-furtado-da-silva.jpg" },
+    { nome: "Carlos André Rodrigues", cargo: "Administração", foto: "docs/fotos/carlos-andre-rodrigues.jpg", whatsapp: "+55 85 9160-5055" }
+    /* , { nome: "Nome Sobrenome", cargo: "Porteiro", foto: null } */
   ],
 
   torres: {
