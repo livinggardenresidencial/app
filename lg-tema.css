@@ -1,0 +1,179 @@
+/* =====================================================================
+   LIVING GARDEN — TEMA ÚNICO (modo claro e modo escuro) · Etapa 1
+   Mesma estrutura do app do GREAT SLAM, com a identidade do Book.
+   As telas usam SÓ estes tokens: nenhuma cor escrita à mão fora daqui.
+   O modo é o atributo data-tema="escuro" no <html> (sem ele, claro).
+   Chave do localStorage: lg_tema
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ---------- MODO CLARO (o padrão: marfim do Book, cartões brancos) ---------- */
+:root{
+  color-scheme:light;
+  /* superfícies */
+  --fundo:#E8EBDB; --painel:#FFFFFF; --alt:#F5F7EE; --borda:#D0D7BC; --linha:#D0D7BC;
+  /* marca: verde Living Garden e o verde-limão das folhas */
+  --marca:#367236; --marca-forte:#2B5E2C; --marca-med:#3F7F3F;
+  --lima:#96C642; --lima-claro:#B4DB6A;
+  --marca-fundo:#3672361A; --marca-fio:#36723638; --marca-borda:#36723659; --marca-tenue:#3672362B; --marca-campo:#3672368C;
+  /* botão principal */
+  --plena:#367236; --plena-h:#2B5E2C; --sobre-plena:#FFFFFF;
+  /* texto */
+  --txt:#16210F; --txt2:#4A5240; --txt3:#5C6551; --txt4:#C5CCAF;
+  --realce:#0000000A; --realce-forte:#00000012;
+  /* estado */
+  --ok:#1D7F47; --ok-txt:#176A3B; --ok-veu:#1D7F470F; --ok-fio:#1D7F4740;
+  --erro:#B3432A; --erro-txt:#8E2F1A; --erro-fio:#B3432A40;
+  --agua:#0A6FA8;
+  /* torres: só identificação, nunca estado */
+  --t-arvores:#367E36; --t-arvores-2:#A2C642;
+  --t-frutos:#C6721E;  --t-frutos-2:#DE667E;
+  --t-flores:#AE1E4E;  --t-flores-2:#F67242;
+  /* faixa de cima (ilha escura nos dois modos) */
+  --faixa-1:#2E6030; --faixa-2:#173A1A; --faixa-fio:#96C642;
+  --sombra-bloco:0 1px 2px rgba(40,60,20,.08);
+  /* selo marfim da logo */
+  --selo:#F4F6EC;
+  /* fontes */
+  --f-titulo:"Cormorant Garamond", Georgia, serif;
+  --f-texto:"DM Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-rotulo:Inter, "DM Sans", sans-serif;
+}
+
+/* ---------- MODO ESCURO (verde-noite, destaques em verde-limão) ---------- */
+html[data-tema="escuro"]{
+  color-scheme:dark;
+  --fundo:#0B130C; --painel:#121C13; --alt:#0F1810; --borda:#243326; --linha:#243326;
+  --marca:#96C642; --marca-forte:#B4DB6A; --marca-med:#A9D257;
+  --marca-fundo:#96C64214; --marca-fio:#96C64238; --marca-borda:#96C64259; --marca-tenue:#96C64224; --marca-campo:#96C6427F;
+  --plena:#96C642; --plena-h:#B4DB6A; --sobre-plena:#0B130C;
+  --txt:#EEF2E4; --txt2:#A9B39A; --txt3:#8E9980; --txt4:#3A4A3C;
+  --realce:#FFFFFF05; --realce-forte:#FFFFFF08;
+  --ok:#5ED18F; --ok-txt:#BDE8D2; --ok-veu:#5ED18F0B; --ok-fio:#5ED18F38;
+  --erro:#E07A5F; --erro-txt:#F5D9CF; --erro-fio:#E07A5F40;
+  --agua:#4CC2FF;
+  --t-arvores:#A2C642; --t-arvores-2:#367E36;
+  --t-frutos:#E58A2E;  --t-frutos-2:#DE667E;
+  --t-flores:#E0507E;  --t-flores-2:#F67242;
+  --faixa-1:#12240F; --faixa-2:#0A150A;
+  --sombra-bloco:0 1px 3px rgba(0,0,0,.3);
+}
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-texto);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.lg-serif{font-family:var(--f-titulo);font-weight:600;line-height:1.15;margin:0;color:var(--txt)}
+h1{font-size:clamp(30px,8vw,42px)} h2{font-size:26px} h3{font-size:21px}
+.lg-dest{color:var(--marca)}                 /* 2ª parte do título em destaque */
+a{color:var(--marca);text-decoration:none} a:hover{color:var(--marca-forte)}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px;border-radius:12px}
+.lg-num{font-family:var(--f-rotulo);font-variant-numeric:tabular-nums}
+.lg-rot{font-family:var(--f-rotulo);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--marca);margin:0}
+.lg-nota{color:var(--txt3);font-size:13px}
+
+/* =====================================================================
+   FAIXA DE CIMA: ilha escura nos dois modos; logo no selo marfim,
+   ícones à direita (início, sol/lua, sino, menu)
+   ===================================================================== */
+.lg-barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px 10px 16px;
+  background:linear-gradient(180deg,var(--faixa-1),var(--faixa-2));border-bottom:2px solid var(--faixa-fio);color:#EEF2E4}
+html[data-tema="escuro"] .lg-barra{border-bottom:1px solid #243326}
+.lg-selo-logo{display:flex;align-items:center;justify-content:center;background:var(--selo);border-radius:12px;height:42px;padding:4px 10px}
+.lg-selo-logo img{height:36px;width:auto;display:block}   /* a logo inteira: sem recorte, filtro ou máscara */
+.lg-barra .lg-marca{font-family:var(--f-rotulo);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--lima)}
+.lg-barra .lg-acoes{margin-left:auto;display:flex;align-items:center;gap:2px}
+.lg-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  border:0;background:transparent;color:#D5DCC6;border-radius:12px;cursor:pointer}
+.lg-ic:hover{color:var(--lima-claro);background:#FFFFFF14}
+.lg-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lg-ic .pt{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--lima);border:2px solid var(--faixa-2)}
+
+/* =====================================================================
+   BLOCOS, FIGURA DE TOPO E LINHAS
+   ===================================================================== */
+.lg-env{width:100%;max-width:620px;margin:0 auto;padding:0 16px}
+.lg-topo{padding:18px 0 14px;border-bottom:1px solid var(--linha);margin-bottom:16px}
+.lg-topo h1{margin-top:4px}
+.lg-bloco{background:var(--painel);border:1px solid var(--borda);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--sombra-bloco)}
+.lg-destaque{padding:0;overflow:hidden;border:1.5px solid var(--marca-campo);border-radius:24px;box-shadow:0 12px 30px -22px var(--marca)}
+.lg-figura{position:relative;height:168px;background:#cfd8bd}
+.lg-figura img{width:100%;height:100%;object-fit:cover;object-position:30% 30%;display:block}
+.lg-figura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--painel))}
+html[data-tema="escuro"] .lg-figura img{filter:brightness(.78) saturate(.9)}
+.lg-destaque .corpo{padding:4px 20px 20px}
+.lg-destaque h2{font-size:28px;margin:0 0 6px}
+.lg-destaque p{margin:0 0 16px;color:var(--txt2)}
+.lg-acoes-linha{display:flex;flex-wrap:wrap;gap:10px}
+
+/* identidade da torre do morador */
+.lg-torre{display:flex;align-items:center;gap:14px}
+.lg-emb{flex:none;width:76px;height:60px;border-radius:12px;background:var(--selo);display:grid;place-items:center;overflow:hidden}
+.lg-emb img{width:100%;height:100%;object-fit:contain;display:block}
+.lg-torre b{display:block;font-family:var(--f-titulo);font-size:22px;font-weight:600;line-height:1.1}
+.lg-torre small{color:var(--txt2);font-size:13px}
+.lg-faixa-torre{height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--t-arvores),var(--t-arvores-2))}
+
+/* linha de menu: ícone · nome · descrição · › */
+.lg-linha{display:grid;grid-template-columns:28px minmax(112px,.9fr) minmax(0,1.3fr) 12px;align-items:center;gap:0 10px;
+  width:100%;min-height:58px;padding:8px 10px;border:1px solid var(--borda);border-radius:14px;background:var(--alt);
+  color:inherit;font:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
+.lg-linha:hover{border-color:var(--marca-borda)}
+.lg-linha .ic{display:grid;place-items:center;color:var(--marca)}
+.lg-linha .ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lg-linha b{font-size:13.5px;font-weight:700;line-height:1.2;color:var(--txt)}
+.lg-linha .d{padding-left:10px;border-left:1px solid var(--marca-fio);font-size:11.5px;line-height:1.35;color:var(--txt2)}
+.lg-linha .s{font-size:22px;line-height:1;color:var(--marca)}
+
+/* faixa de novidades (vista uma vez só) */
+.lg-novo{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid var(--marca-borda);background:var(--marca-fundo);margin-bottom:16px}
+.lg-novo .ic{color:var(--marca);flex:none;margin-top:2px}
+.lg-novo .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lg-novo b{display:block;font-size:14px;color:var(--txt)} .lg-novo span{font-size:13px;color:var(--txt2)}
+
+/* =====================================================================
+   BOTÕES: principal (cheio), secundário (suave), discreto (contorno).
+   Destrutivo nunca é sólido.
+   ===================================================================== */
+.lg-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:12px 18px;
+  border-radius:12px;border:1px solid var(--marca-fio);background:var(--marca-fundo);color:var(--marca);
+  font-family:var(--f-rotulo);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .18s,background .18s}
+.lg-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-btn:hover{background:var(--marca-tenue);border-color:var(--marca-borda)}
+.lg-btn.principal{background:var(--plena);border-color:var(--plena);color:var(--sobre-plena);font-weight:700}
+.lg-btn.principal:hover{background:var(--plena-h);border-color:var(--plena-h)}
+.lg-btn.discreto{background:transparent;border-color:var(--borda);color:var(--txt2)}
+.lg-btn.discreto:hover{border-color:var(--marca-fio);color:var(--marca)}
+.lg-btn.perigo{background:transparent;border-color:var(--erro-fio);color:var(--erro)}
+.lg-btn[disabled]{opacity:.45;cursor:default}
+
+/* =====================================================================
+   SELOS, ABAS, CAMPOS, MENSAGENS
+   ===================================================================== */
+.lg-selo{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-rotulo);font-size:10.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--borda);color:var(--txt2);white-space:nowrap}
+.lg-selo::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+.lg-selo.marca{color:var(--marca);border-color:var(--marca-borda);background:var(--marca-fundo)}
+.lg-selo.ok{color:var(--ok-txt);border-color:var(--ok-fio);background:var(--ok-veu)}
+.lg-selo.erro{color:var(--erro-txt);border-color:var(--erro-fio)}
+.lg-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+
+.lg-abas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lg-abas button{flex:1 1 120px;min-height:44px;padding:0 8px;border-radius:12px;border:1px solid var(--borda);background:var(--painel);
+  color:var(--txt2);font-family:var(--f-rotulo);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.lg-abas button[aria-selected="true"]{border-color:var(--marca);color:var(--marca);background:var(--marca-fundo)}
+
+.lg-campo{display:block;margin:0 0 16px}
+.lg-campo>span{display:block;font-family:var(--f-rotulo);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--marca);margin-bottom:8px}
+.lg-campo input,.lg-campo select,.lg-campo textarea{width:100%;min-height:46px;padding:11px 16px;background:var(--painel);color:var(--txt);
+  border:1px solid var(--marca-campo);border-radius:14px;font:inherit;font-size:15px}
+.lg-campo input::placeholder{color:var(--txt3);opacity:1}
+.lg-campo input:focus,.lg-campo select:focus,.lg-campo textarea:focus{outline:0;border-color:var(--marca);box-shadow:0 0 0 3px var(--marca-tenue)}
+
+.lg-msg{margin-top:16px;padding:14px 16px;border:1px solid var(--borda);border-radius:12px;color:var(--txt2)}
+.lg-msg.ok{border-color:var(--ok-fio);color:var(--ok-txt)}
+.lg-msg.erro{border-color:var(--erro-fio);color:var(--erro-txt)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
