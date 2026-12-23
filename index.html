@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Living Garden App</title>
-<meta name="description" content="App do Condomínio Living Garden Residencial: avisos, reservas, áreas comuns, documentos e solicitações.">
+<title>Living Garden · Aplicativo não oficial</title>
+<meta name="description" content="Regimento com busca, Convenção, atas e informações do Residencial Living Garden, em um só lugar. Aplicativo não oficial.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Living Garden Residencial">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Living Garden · Aplicativo não oficial">
+<meta property="og:description" content="Regimento com busca, Convenção, atas e informações do condomínio, em um só lugar.">
+<meta property="og:url" content="https://livinggardenresidencial.github.io/app/">
+<meta property="og:image" content="https://livinggardenresidencial.github.io/app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Living Garden Residencial: aplicativo não oficial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Living Garden · Aplicativo não oficial">
+<meta name="twitter:description" content="Regimento com busca, Convenção, atas e informações do condomínio, em um só lugar.">
+<meta name="twitter:image" content="https://livinggardenresidencial.github.io/app/og-image.jpg">
 <meta name="theme-color" content="#173A1A" id="meta-tema">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -326,14 +341,6 @@ mark{background:rgba(150,198,66,.45);color:inherit;border-radius:3px;padding:0 1
 
 <main id="app" class="lg-env"></main>
 
-<footer class="lg-ficha" aria-label="Ficha técnica do aplicativo">
-  <p class="lg-ficha-t">Ficha técnica do aplicativo</p>
-  <dl>
-    <div><dt>Idealização e direção</dt><dd>Olavo Pimentel</dd></div>
-    <div><dt>Programação e design</dt><dd>Claude <span>Anthropic</span></dd></div>
-    <div><dt>Apoio criativo</dt><dd>ChatGPT <span>OpenAI</span></dd></div>
-  </dl>
-</footer>
 
 <script src="dados.js"></script>
 <script src="regimento.js"></script>
@@ -382,7 +389,8 @@ var MENU=[
  {id:'funcionarios',nome:'Funcionários e contratados',desc:'Quem cuida do condomínio: equipe e prestadores.',ic:'pessoas'},
  {id:'torres',nome:'Torres',desc:'Árvores, Frutos e a futura Flores.',ic:'predio'},
  {id:'lazer',nome:'Área de lazer',desc:'Espaços, horários e regras de uso.',ic:'area'},
- {id:'reformas',nome:'Reformas em andamento',desc:'O que está sendo feito, prazos e situação.',ic:'obra'}
+ {id:'reformas',nome:'Reformas em andamento',desc:'O que está sendo feito, prazos e situação.',ic:'obra'},
+ {id:'creditos',nome:'Créditos',desc:'Ficha técnica do aplicativo.',ic:'doc'}
 ];
 var D=window.DADOS||{};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -508,6 +516,12 @@ function telaGestao(){
   if(C.pix)h+=gDado('PIX do condomínio'+(C.pixTipo?' ('+esc(C.pixTipo)+')':''),esc(C.pix),'<button class="lg-btn discreto" data-acao="copiar-dado" data-v="'+esc(C.pix)+'">Copiar</button>');
   if(C.whatsappAdm)h+=gDado('WhatsApp da Administração',esc(C.whatsappAdm),'<a class="lg-btn" href="'+waLink(C.whatsappAdm)+'" target="_blank" rel="noopener">'+svg('zap')+'Abrir</a>');
   return h+'</section>';
+}
+function telaCreditos(){
+  return topo('Aplicativo','Ficha','técnica')+aviso()+'<section class="lg-bloco"><div class="lg-ficha" style="border:0;margin:0;padding:6px 0 8px"><p class="lg-ficha-t">Ficha técnica do aplicativo</p><dl>'+
+   '<div><dt>Idealização e direção</dt><dd>Olavo Pimentel</dd></div>'+
+   '<div><dt>Programação e design</dt><dd>Claude <span>Anthropic</span></dd></div>'+
+   '<div><dt>Apoio criativo</dt><dd>ChatGPT <span>OpenAI</span></dd></div></dl></div></section>';
 }
 function telaFuncionarios(){
   var l=D.funcionarios||[];
@@ -645,6 +659,7 @@ function telaSecao(id){
   if(id==='convencao')return telaDoc('convencao','Convenção','','O documento que rege o condomínio.');
   if(id==='regimento')return telaRegimento();
   if(id==='gestao')return telaGestao();
+  if(id==='creditos')return telaCreditos();
   if(id==='atas')return telaAtas();
   if(id==='funcionarios')return telaFuncionarios();
   if(id==='torres')return telaTorres();
