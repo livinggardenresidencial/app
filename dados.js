@@ -86,14 +86,63 @@ window.DADOS = {
   ],
 
   torres: {
-    arvores: { unidades: "101 a 1702", descricao: "" },
-    frutos:  { unidades: "101 a 1703", descricao: "" },
+    arvores: { unidades: "101 a 1702", descricao: "17 pavimentos-tipo com 2 apartamentos por andar, de 4 suítes e 4 vagas de garagem. 3 elevadores (2 sociais e 1 de serviço).", planta: "189 m² privativos · 4 suítes · 4 vagas" },
+    frutos:  { unidades: "101 a 1703", descricao: "17 pavimentos-tipo com 3 apartamentos por andar, de 3 suítes, gabinete e 3 vagas de garagem. 4 elevadores (3 sociais e 1 de serviço).", planta: "152 m² privativos · 3 suítes · 3 vagas" },
     flores:  { unidades: "", descricao: "Torre prevista, ainda a construir." }
   },
 
+  /* Espaços com regras no Regimento. horario/reserva/regras resumem os artigos citados (arts). Fotos: ilustrações (perspectivas artísticas) do projeto original. */
   lazer: [
-    { nome: "Espaço Pet",  descricao: "", horario: "", regras: "" },
-    { nome: "Academia",    descricao: "", horario: "", regras: "" }
+    { nome: "Piscinas e deck molhado", local: "Área externa", foto: "docs/lazer/piscina-raia.jpg", arts: [109, 117],
+      descricao: "Piscina adulto com raia de 25 m, aqua kids, piscina baby, deck molhado, SPA e solarium.",
+      horario: "Das 05h às 22h; quem estiver usando os equipamentos pode permanecer até 00h, em silêncio.",
+      reserva: "Não precisa. Só o deck, para eventos particulares, é reservado.",
+      regras: ["Ducha antes de entrar na água e traje adequado.", "O morador pode levar até 20 visitantes, sempre acompanhados por ele.", "Menores de 12 anos só com adulto responsável.", "Proibido comer ou beber dentro da piscina e usar vidro, óleo ou cremes."] },
+    { nome: "Spa e sauna", local: "Ed. Frutos", foto: "docs/lazer/spa.jpg", arts: [166, 168],
+      descricao: "Spa com jatos de hidromassagem, sauna e área de massagem.",
+      horario: "Diariamente, das 08h às 22h, respeitados os horários de manutenção e limpeza.",
+      reserva: "Por reserva; a reserva inclui o acesso privativo à sauna, à jacuzzi e à área de massagem.",
+      regras: ["Até 6 convidados por reserva, cadastrados.", "Menores de 12 anos só com os pais ou responsáveis; de 12 a 17 anos, com autorização dos pais.", "Qualquer defeito nos equipamentos deve ser avisado logo à Administração."] },
+    { nome: "Espaço Fitness (academia)", local: "Ed. Árvores", foto: "docs/lazer/fitness.jpg", arts: [127, 137],
+      descricao: "Academia interna, com lavabos, e espaço de fitness ao ar livre.",
+      horario: "Sem restrição de horário, com silêncio das 22h às 08h.",
+      reserva: "Não precisa; a Administração pode organizar horários se a procura exigir.",
+      regras: ["Uso restrito a moradores; 1 visitante só em caráter excepcional, entre 10h e 15h.", "Menores de 12 anos não usam os equipamentos.", "Calçado adequado, limpar o aparelho depois do uso e usar fone de ouvido.", "Proibida a prática de exercícios de alta intensidade no estilo Cross Fit."] },
+    { nome: "Quadras de squash e poliesportiva", local: "Squash no Ed. Frutos · quadra na área externa", foto: "docs/lazer/squash.jpg", arts: [142, 149],
+      descricao: "Quadra de squash com piso de madeira e quadra esportiva com alambrado.",
+      horario: "Das 08h às 22h.",
+      reserva: "Por ordem de chegada ou reserva, de 1 hora, com máximo de 2 horas por vez.",
+      regras: ["Reserva com visitantes só de segunda a quinta-feira.", "Até 8 visitantes no squash e 20 na quadra poliesportiva, cadastrados na portaria.", "Proibido levar vidro, copos ou alimentos para as quadras.", "Uso comercial e competições só se promovidos pelo condomínio."] },
+    { nome: "Playground", local: "Área externa", foto: "docs/lazer/playground.jpg", arts: [138, 141],
+      descricao: "Playground temático e áreas de circulação.",
+      horario: "Livre acesso.",
+      reserva: "Não precisa.",
+      regras: ["Crianças sempre acompanhadas por um responsável e dentro do limite de idade de cada brinquedo.", "Animais não podem permanecer no playground, salvo no colo ou em bolsa apropriada."] },
+    { nome: "Espaço Pet", local: "Área externa", foto: "docs/lazer/pet.jpg", arts: [120, 126],
+      descricao: "Espaço para os animais, com dog bar e brinquedos.",
+      horario: "A qualquer hora.",
+      reserva: "Não precisa; o animal deve estar com o tutor.",
+      regras: ["O tutor recolhe imediatamente a sujeira do animal.", "Nas áreas comuns, animais de coleira; os pequenos podem ir no colo ou em bolsa.", "Animais cadastrados na Administração e com vacinas em dia."] },
+    { nome: "Salão de festas infantil e Espaço Kids", local: "Ed. Árvores", foto: "docs/lazer/festas-infantil.jpg", arts: [150, 165],
+      descricao: "Salão de festas infantil com copa de apoio e lavabos, junto ao Espaço Kids. Playground e quadra podem ser usados como extensão da festa.",
+      horario: "Das 08h às 22h; depois disso, só dentro do salão, em silêncio, até 00h.",
+      reserva: "O salão é reservado por moradores, para até 50 convidados. O Espaço Kids, sozinho, não precisa de reserva.",
+      regras: ["Lista nominal de convidados e taxa de reserva, conforme o Regimento.", "Vistoria antes e depois do evento.", "Espaço Kids sem reserva: crianças até 12 anos, com adulto responsável.", "Não é permitido furar paredes e tetos nem tirar móveis do espaço."] },
+    { nome: "Espaço Gourmet", local: "Ed. Frutos", foto: "docs/lazer/gourmet.jpg", arts: [150, 165],
+      descricao: "Espaço gourmet com churrasqueira, para confraternizações.",
+      horario: "Das 08h às 22h; convidados podem ficar em ambiente fechado até 02h, em silêncio.",
+      reserva: "Por reserva, de moradores, para até 40 convidados.",
+      regras: ["Não pode usar as áreas de circulação do condomínio como extensão do evento.", "Lista nominal de convidados, vistoria antes e depois e taxa conforme o Regimento.", "Proibido fumar dentro do salão e uso comercial."] }
+  ],
+
+  /* Relação do Memorial Descritivo do projeto original: o que foi PROJETADO, não necessariamente o que foi entregue. */
+  projetoOriginal: [
+    { fase: "Fase 1 — área externa", itens: ["Porte cochère", "Guarita com vidro blindado, eclusa de segurança e sala de espera", "Boulevard de entrada", "Praça de entrada com fonte e espelho d'água", "Boulevard social", "Solarium com espreguiçadeiras", "Piscina adulto com raia de 25 m", "Deck molhado", "Deck da meditação", "Spa com jatos de hidromassagem", "Aqua kids", "Piscina baby", "Solarium das mamães", "Praça gourmet", "Churrasqueira gourmet", "Praça de acesso ao Edifício Frutos", "Praça relax", "Praça da leitura", "Recanto melhor amigo", "Praça dos esportes", "Praça das babás", "Playground", "Coleta seletiva e lixeira", "Casa de gás"] },
+    { fase: "Fase 1 — Ed. Frutos", itens: ["Recepções 1 e 2", "Quadra de squash", "Espaço gourmet", "Spa/relax com lavabos", "Sauna"] },
+    { fase: "Fase 2 — área externa", itens: ["Pet place com dog bar", "Quadra esportiva", "Praça das mamães", "Praça de acesso ao Edifício Árvores", "Fitness ao ar livre"] },
+    { fase: "Fase 2 — Ed. Árvores", itens: ["Recepção", "Fitness com lavabos", "Festas infantil com espaço kids, copa de apoio e lavabos", "Espaço kids", "Vestiários e copa de funcionários", "Administração"] },
+    { fase: "Fase 3 — área externa", itens: ["Boulevard social", "Praça de acesso ao Edifício Flores", "Praça das festas", "Lounge do descanso", "Praça do skatista e mini half pipe", "Praça dos jogos", "Praça do luau", "Praça da contemplação", "Gazebo relax", "Solarium com espreguiçadeiras"] },
+    { fase: "Fase 3 — Ed. Flores", itens: ["Recepção", "Salão de jogos com lavabos", "Salão de festas com copa de apoio e lavabos", "Espaço mulher", "Sala de estudos"] }
   ],
 
   /* ALTERAÇÕES DO REGIMENTO aprovadas em assembleia (texto vigente).

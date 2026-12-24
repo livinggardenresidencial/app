@@ -319,6 +319,16 @@ mark{background:rgba(150,198,66,.45);color:inherit;border-radius:3px;padding:0 1
 .lg-orig{margin-top:6px}.lg-orig summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--marca)}.lg-orig .txt{margin-top:8px;padding-left:10px;border-left:3px solid var(--borda);color:var(--txt2)}.rev-txt{font-style:italic;color:var(--txt2)}
 .lg-faixa-aviso{display:flex;gap:10px;align-items:center;border:1px dashed var(--marca-borda);background:var(--marca-fundo);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--txt2)}
 .lg-faixa-aviso b{color:var(--marca)}
+.lg-foto{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 12px;background:var(--borda)}
+.lg-lz-t{font-family:var(--f-titulo);font-size:24px;font-weight:600;margin:0;line-height:1.15}
+.lg-lz-l{display:block;color:var(--txt3,var(--txt2));font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:3px 0 8px}
+.lg-lazer p{margin:0 0 10px;color:var(--txt2);font-size:14px;line-height:1.45}
+.lg-lz-grade{display:grid;gap:8px;margin:4px 0 8px}
+.lg-lz-grade div{background:var(--fundo2,rgba(127,127,127,.08));border-radius:12px;padding:10px 12px}
+.lg-lz-grade small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2);margin-bottom:2px}
+.lg-lz-grade span{font-size:14px;line-height:1.4;color:var(--txt)}
+.lg-lz-reg{margin:6px 0 0;padding-left:18px;color:var(--txt2);font-size:14px;line-height:1.5}
+.lg-det{border-top:1px solid var(--borda);padding:10px 0}.lg-det summary{cursor:pointer;font-weight:600;color:var(--txt)}
 </style>
 </head>
 <body>
@@ -342,9 +352,9 @@ mark{background:rgba(150,198,66,.45);color:inherit;border-radius:3px;padding:0 1
 <main id="app" class="lg-env"></main>
 
 
-<script src="dados.js?v=v38"></script>
-<script src="regimento.js?v=v38"></script>
-<script src="convencao.js?v=v38"></script>
+<script src="dados.js?v=v39"></script>
+<script src="regimento.js?v=v39"></script>
+<script src="convencao.js?v=v39"></script>
 <script>
 (function(){
 'use strict';
@@ -541,22 +551,33 @@ function contratadosHTML(){
     return '<div class="lg-gcard"><small>'+esc(p.funcao)+'</small>'+(p.nome?'<b>'+esc(p.nome)+'</b>':'<b class="lg-vazio-t">A informar</b>')+(p.obs?'<span class="lg-un">'+esc(p.obs)+'</span>':'')+bt+'</div>'}).join('')+'</section>';
 }
 function telaTorres(){
-  return topo('Condomínio','As','torres')+aviso()+TORRES.map(function(t){
+  return topo('Condomínio','As','torres')+aviso()+'<section class="lg-bloco">'+fotoHTML('docs/lazer/fachadas.jpg','Ilustração das torres do projeto')+'<p class="lg-nota" style="margin:0">Ilustração do projeto original.</p></section>'+TORRES.map(function(t){
     var i=(D.torres||{})[t.id]||{};
     return '<section class="lg-bloco"><div class="lg-torre"><div class="lg-emb"><img src="'+t.emb+'" alt="Emblema do '+t.nome+'"></div><div><small>'+(t.ativa?'Construída e habitada':'A construir')+'</small><b>'+t.nome+'</b></div></div>'+
      '<div class="lg-faixa-torre" style="background:'+t.cor+'"></div>'+
-     (i.unidades?'<p style="margin:12px 0 0;color:var(--txt2)"><b style="color:var(--txt)">Apartamentos:</b> '+esc(i.unidades)+'</p>':'')+
+     (i.planta?'<p style="margin:12px 0 0;color:var(--txt2)"><b style="color:var(--txt)">Apartamentos-tipo:</b> '+esc(i.planta)+'</p>':'')+(i.unidades?'<p style="margin:6px 0 0;color:var(--txt2)"><b style="color:var(--txt)">Apartamentos:</b> '+esc(i.unidades)+'</p>':'')+
      (i.descricao?'<p style="margin:6px 0 0;color:var(--txt2)">'+esc(i.descricao)+'</p>':'')+
      (t.ativa?'':'<p style="margin:12px 0 0"><span class="lg-selo">Em breve</span></p>')+'</section>';
   }).join('');
 }
+function fotoHTML(src,alt){return src?'<img class="lg-foto" loading="lazy" src="'+esc(src)+'" alt="'+esc(alt)+'" onerror="this.style.display=\'none\'">':''}
+function artsLink(ar){if(!ar||!ar.length)return '';var t=ar[1]&&ar[1]!==ar[0]?'Arts. '+ar[0]+' a '+ar[1]:'Art. '+ar[0];return '<a class="lg-btn" style="margin-top:10px" data-ir="#/regimento/'+ar[0]+'">'+svg('doc')+'Regimento · '+t+'</a>'}
 function telaLazer(){
-  var l=D.lazer||[];
-  return topo('Condomínio','Área de','lazer')+aviso()+'<section class="lg-bloco">'+(l.length?l.map(function(a){
-    return '<div class="lg-item"><h3>'+esc(a.nome)+'</h3>'+(a.descricao?'<p>'+esc(a.descricao)+'</p>':'<p>Descrição em preparação.</p>')+
-     (a.horario?'<p class="lg-nota" style="margin:0"><b style="color:var(--txt2)">Horário:</b> '+esc(a.horario)+'</p>':'')+
-     (a.regras?'<p class="lg-nota" style="margin:4px 0 0"><b style="color:var(--txt2)">Regras:</b> '+esc(a.regras)+'</p>':'')+'</div>'}).join('')
-   :vazio('Espaços em preparação','Aqui ficarão os espaços de lazer, horários e regras de uso.'))+'</section>';
+  var l=D.lazer||[], po=D.projetoOriginal||[];
+  var head=topo('Condomínio','Área de','lazer')+aviso();
+  if(!l.length)return head+'<section class="lg-bloco">'+vazio('Espaços em preparação','Aqui ficarão os espaços de lazer, horários e regras de uso.')+'</section>';
+  var intro='<section class="lg-bloco"><p style="margin:0;color:var(--txt2);font-size:14px;line-height:1.5">Horários e regras de uso resumidos do <b style="color:var(--txt)">Regimento Interno</b>; o texto completo de cada tema está no artigo indicado. A localização dos espaços segue o projeto original. As fotos são <b style="color:var(--txt)">ilustrações do projeto</b> e podem diferir do que existe hoje.</p></section>';
+  var cards=l.map(function(a){
+    return '<section class="lg-bloco lg-lazer">'+fotoHTML(a.foto,a.nome)+
+     '<h3 class="lg-lz-t">'+esc(a.nome)+'</h3>'+(a.local?'<small class="lg-lz-l">'+esc(a.local)+'</small>':'')+
+     (a.descricao?'<p>'+esc(a.descricao)+'</p>':'')+
+     '<div class="lg-lz-grade">'+(a.horario?'<div><small>Horário</small><span>'+esc(a.horario)+'</span></div>':'')+(a.reserva?'<div><small>Reserva</small><span>'+esc(a.reserva)+'</span></div>':'')+'</div>'+
+     (a.regras&&a.regras.length?'<ul class="lg-lz-reg">'+a.regras.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>':'')+
+     artsLink(a.arts)+'</section>'}).join('');
+  var datas='<section class="lg-bloco"><p style="margin:0;color:var(--txt2);font-size:14px;line-height:1.5"><b style="color:var(--txt)">Datas reservadas ao condomínio.</b> Véspera de Natal e de Ano Novo, carnaval, Semana Santa, jogos de eventos esportivos internacionais, festas juninas e Dias das Crianças, das Mães e dos Pais têm prioridade do condomínio nos espaços sujeitos a reserva (Art. 165).</p></section>';
+  var proj=po.length?'<section class="lg-bloco"><div class="lg-gtit">Projeto original</div><p class="lg-nota" style="margin:0 0 10px">Relação do Memorial Descritivo do empreendimento. Mostra o que foi projetado, e não necessariamente o que foi entregue. A situação das áreas de lazer previstas e não entregues é assunto de assembleia.</p>'+
+     po.map(function(f){return '<details class="lg-det"><summary>'+esc(f.fase)+'</summary><ul class="lg-lz-reg">'+f.itens.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></details>'}).join('')+'</section>':'';
+  return head+intro+cards+datas+proj;
 }
 function telaReformas(){
   var l=D.reformas||[];
