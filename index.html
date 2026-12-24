@@ -319,6 +319,9 @@ mark{background:rgba(150,198,66,.45);color:inherit;border-radius:3px;padding:0 1
 .lg-orig{margin-top:6px}.lg-orig summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--marca)}.lg-orig .txt{margin-top:8px;padding-left:10px;border-left:3px solid var(--borda);color:var(--txt2)}.rev-txt{font-style:italic;color:var(--txt2)}
 .lg-faixa-aviso{display:flex;gap:10px;align-items:center;border:1px dashed var(--marca-borda);background:var(--marca-fundo);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--txt2)}
 .lg-faixa-aviso b{color:var(--marca)}
+.lg-aviso-rico{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;line-height:1.45}
+.lg-aviso-rico .t{font-weight:700;color:var(--marca);font-size:13px}
+.lg-end{display:block;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--txt2);font-size:12px;margin-top:4px;line-height:1.4}
 .lg-foto{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 12px;background:var(--borda)}
 .lg-lz-t{font-family:var(--f-titulo);font-size:24px;font-weight:600;margin:0;line-height:1.15}
 .lg-lz-l{display:block;color:var(--txt3,var(--txt2));font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:3px 0 8px}
@@ -352,9 +355,9 @@ mark{background:rgba(150,198,66,.45);color:inherit;border-radius:3px;padding:0 1
 <main id="app" class="lg-env"></main>
 
 
-<script src="dados.js?v=v39"></script>
-<script src="regimento.js?v=v39"></script>
-<script src="convencao.js?v=v39"></script>
+<script src="dados.js?v=v40"></script>
+<script src="regimento.js?v=v40"></script>
+<script src="convencao.js?v=v40"></script>
 <script>
 (function(){
 'use strict';
@@ -474,13 +477,15 @@ function vazio(titulo,texto){return '<div class="lg-vazio"><b>'+titulo+'</b>'+te
 /* ============================================================
    TELAS
    ============================================================ */
-function aviso(){return '<div class="lg-faixa-aviso"><b>Aplicativo não oficial</b> Conteúdo em preparação.</div>'}
+function aviso(rico){
+  if(rico)return '<div class="lg-faixa-aviso lg-aviso-rico"><span class="t">Aplicativo independente · não oficial</span><span>Baseado nos documentos registrados do condomínio. Vale sempre o documento original.</span></div>';
+  return '<div class="lg-faixa-aviso"><span><b>Aplicativo independente · não oficial.</b> Baseado nos documentos do condomínio.</span></div>'}
 function arquivoBtn(d,rot){
   if(d&&d.arquivo)return '<a class="lg-btn principal" href="'+esc(d.arquivo)+'" target="_blank" rel="noopener" style="text-decoration:none">'+svg('doc')+rot+'</a>';
   return '<span class="lg-selo">Documento em preparação</span>';
 }
 function telaVisao(){
-  return topo('Living Garden Residencial · Eng. Luciano Cavalcante','Visão','Geral')+aviso()+
+  return topo('Living Garden Residencial<span class="lg-end">Rua Reverendo Bolívar Pinto Bandeira, 155 · Engenheiro Luciano Cavalcante · Fortaleza/CE</span>','Visão','Geral')+aviso(true)+
   '<section class="lg-bloco lg-destaque"><div class="lg-figura"><img src="'+IMG.hero+'" alt=""></div>'+
    '<div class="corpo"><h2>O condomínio, no celular</h2><p>Convenção, Regimento, atas e informações do dia a dia, em um só lugar.</p>'+
    '<div class="lg-acoes-linha"><button class="lg-btn principal" data-ir="#/regimento">'+svg('doc')+'Regimento Interno</button><button class="lg-btn" data-ir="#/reformas">Reformas</button></div></div></section>'+
