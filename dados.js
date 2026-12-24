@@ -17,37 +17,57 @@ window.DADOS = {
   ] },
 
   gestao: {
-    sindico:    { nome: "Carlos Frederico", unidade: "Apto 1201 · Torre Frutos",   tel: "(85) 9807-1414" },
-    subsindico: { nome: "Olavo Pimentel",   unidade: "Apto 1201 · Torre Árvores",  tel: "(85) 98118-2225" },
+    mandato: "15/07/2025 a 14/07/2027 (eleição na AGE de 10/07/2025)",
+    sindico:    { nome: "Carlos Frederico Vidal de Almeida",  unidade: "Apto 1201 · Torre Frutos",   tel: "(85) 99807-1414" },
+    subsindico: { nome: "Olavo Augusto Athayde Pimentel",     unidade: "Apto 1201 · Torre Árvores",  tel: "(85) 98118-2225" },
     conselho: [
-      { nome: "Alexandre",   unidade: "Apto 1402 · Torre Frutos" },
-      { nome: "Tom Brandão", unidade: "Apto 1002 · Torre Árvores" },
-      { nome: "Afonso",      unidade: "Apto 401 · Torre Frutos" }
+      { nome: "Afonso Cavalcante",   unidade: "Apto 401 · Torre Frutos" },
+      { nome: "Antônio Rogério Brandão Filho (Tom Brandão)", unidade: "Apto 1002 · Torre Árvores" },
+      { nome: "Alexandre Silveira",  unidade: "Apto 1402 · Torre Frutos" }
+    ],
+    suplentes: [
+      { nome: "Lívia Linard",   unidade: "Apto 1602 · Torre Frutos" },
+      { nome: "Natália Barros", unidade: "Apto 201 · Torre Frutos" },
+      { nome: "Isaac Andrade",  unidade: "Apto 501 · Torre Árvores" }
     ],
     contatos: {
       email: "livinggardenresidencial@gmail.com",
       cnpj: "49.240.712/0001-77",
       pix: "49.240.712/0001-77", pixTipo: "chave CNPJ",
-      whatsappAdm: "+55 85 9160-5055"
+      whatsappAdm: "+55 85 99160-5055"
     }
   },
 
   /* Contratados: preencha nome, tel (opcional) e obs (ex.: dias de atendimento). */
   contratados: [
-    { funcao: "Advogado",   nome: "", tel: "", obs: "" },
+    { funcao: "Assessoria jurídica", nome: "JMM Advogados", tel: "", obs: "" },
     { funcao: "Jardineiro", nome: "", tel: "", obs: "" },
     { funcao: "Piscineiro", nome: "", tel: "", obs: "" }
   ],
 
   documentos: {
-    convencao: { titulo: "Convenção do Condomínio",  arquivo: null, atualizado: "" },
+    convencao: { titulo: "Convenção do Condomínio",  arquivo: "docs/convencao.pdf", atualizado: "", arquivo2: "docs/convencao-original.pdf", arquivo2rot: "Documento original completo (como registrado)", nota: "Cópia para leitura, sem as páginas do registro de imóveis e com números de CPF e de identidade ocultados. O documento original completo (sem ocultações) está no segundo botão." },
     regimento: { titulo: "Regimento Interno",        arquivo: "docs/regimento-interno.pdf", atualizado: "" }
   },
 
-  /* data no formato AAAA-MM-DD; a lista aparece da mais nova para a mais antiga */
+  /* data no formato AAAA-MM-DD; a lista aparece da mais nova para a mais antiga.
+     regimento: false = a ata não altera o Regimento. Quando alterar, registre a mudança em `alteracoes` (com em: "AGE de tal data"). */
   atas: [
-    { data: "2025-06-17", titulo: "Assembleia Geral Extraordinária — 17/06/2025", resumo: "", arquivo: null }
+    { data: "2026-11-17", titulo: "Assembleia Geral Extraordinária — 17/11/2026", resumo: "Torre Flores: aprovada a via judicial (21 × 2). Aquecimento das piscinas adulta e spa com a empresa Hidrosan: 50% pelo fundo de reserva e taxa extra de R$ 170,00 em 4 parcelas (R$ 680,00 por unidade) a partir de dez/2026. Aprovada a nomeação dos prepostos indicados pela Cerus para representar o condomínio nas audiências das ações de cobrança (19 × 2). Prestação de contas adiada, com parecer favorável do Conselho Consultivo (jun/2025 a mai/2026). Não altera o Regimento. (Cópia publicada com os CPFs dos prepostos tarjados.)", arquivo: "docs/atas/age-2026-11-17.pdf", regimento: false },
+    { data: "2026-09-17", titulo: "Assembleia Geral Extraordinária — 17/09/2026", resumo: "Aprovado o ajuizamento de ação de obrigação de fazer contra a construtora para os reparos pendentes nas duas torres (20 × 9). Aprovada a comissão especial para estudar melhorias (21 × 7). Apresentadas, sem votação, as alternativas jurídicas sobre a Torre Flores e as áreas de lazer não entregues; o tema voltará à pauta da próxima assembleia. A contratação de auditoria independente foi retirada de votação. Não altera o Regimento.", arquivo: "docs/atas/age-2026-09-17.pdf", regimento: false },
+    { data: "2026-05-12", titulo: "Assembleia Geral Extraordinária — 12/05/2026", resumo: "Contratação da assessoria jurídica JMM Advogados; reforma da entrada da quadra (Nobrecon Engenharia) com taxa extra em duas parcelas; prioridades futuras (brinquedoteca e salão infantil) mantidas em estudo. Altera o Regimento: nova redação do Art. 181 (reincidência e multa progressiva) e inclusão do Art. 181-A (fundo de reserva para despesas processuais).", arquivo: "docs/atas/age-2026-05-12.pdf", regimento: true },
+    { data: "2026-02-19", titulo: "Assembleia Geral Extraordinária — 19/02/2026", resumo: "Contratação do jardineiro como pessoa jurídica (unanimidade). Previsão orçamentária de 2026 com reajuste de 8,01% na cota, a partir de março de 2026 (12 × 2). Hidrômetros individuais: empresa Com Água, com instalação em duas parcelas e cobrança do equipamento a partir de março. Não altera o Regimento.", arquivo: "docs/atas/age-2026-02-19.pdf", regimento: false },
+    { data: "2025-11-03", titulo: "Assembleia Geral Extraordinária — 03/11/2025", resumo: "Individualização da medição de água aprovada (23 × 2); R$ 3.132,52 de contas de água de jan–out/2025 rateados em dezembro de 2025 (R$ 36,85 por unidade). Padronização de películas nas janelas e varandas: transparência de 70% (23 votos). Projetos do arquiteto Gadelha aceitos, com orçamentos a vir. Prioridades de reforma: 1º deck da piscina, 2º brinquedoteca, 3º aquecimento da piscina. Altera o Regimento: Art. 95 (parágrafo único sobre direção perigosa) e Art. 169 (hipótese de despesas emergenciais).", arquivo: "docs/atas/age-2025-11-03.pdf", regimento: true },
+    { data: "2025-07-10", titulo: "Assembleia Geral Extraordinária — 10/07/2025", resumo: "Aprovação das contas de 2024/25 e eleição da gestão para 15/07/2025 a 14/07/2027: síndico Carlos Frederico Vidal de Almeida; subsíndico Olavo Pimentel; Conselho Consultivo com Afonso Cavalcante, Antônio Brandão e Alexandre Silveira. Não altera o Regimento. (Cópia publicada com os CPFs ocultados.)", arquivo: "docs/atas/age-2025-07-10.pdf", regimento: false },
+    { data: "2025-03-26", titulo: "Assembleia Geral Extraordinária — 26/03/2025", resumo: "Equipamentos do Pet Place: doação e manutenção do espaço sem equipamentos. Kit básico para o deck aprovado (9 × 8). Estudo elétrico de R$ 8.000 reprovado. Hidrômetros: decisão adiada. Mantida a mão de obra terceirizada (8 × 6 × 4). Aprovado projeto de arquitetura para melhorias nas áreas de lazer, exceto o deck. Altera o Regimento: Art. 45 (horário de mudanças e de entrega e retirada de grandes volumes).", arquivo: "docs/atas/age-2025-03-26.pdf", regimento: true },
+    { data: "2025-06-17", titulo: "Assembleia Geral Extraordinária — 17/06/2025", resumo: "Inspeção predial e acompanhamento da construtora; vigilância; ponto de coleta de dejetos de pets; paisagismo, lixeiras e calibrador; taxa extra de R$ 580,84 por unidade em três parcelas. Altera o Regimento: entrada de prestador de serviço na garagem (Art. 93, § 2º).", arquivo: "docs/atas/age-2025-06-17.pdf", regimento: true },
+    { data: "2025-01-30", titulo: "Assembleia Geral Ordinária — 30/01/2025", resumo: "Previsão orçamentária de 2025 e reajuste da cota condominial, aprovados por unanimidade, com início em fevereiro de 2025. Não altera o Regimento.", arquivo: "docs/atas/ago-2025-01-30.pdf", regimento: false },
+    { data: "2024-08-27", titulo: "Assembleia Geral Ordinária — 27/08/2024", resumo: "Contas de jun/2023 a mai/2024 aprovadas por unanimidade. Aferição dos hidrômetros: o conselho apresentará proposta final. Cobrança da água: taxa mínima para todas as unidades, com o condomínio arcando até R$ 3.000,00 quando o consumo ultrapassar a tarifa mínima e rateio igual do excedente, se houver. Altera o Regimento: Art. 161 (mais de uma reserva por mês para eventos de aniversariantes, as adicionais mediante pagamento).", arquivo: "docs/atas/ago-2024-08-27.pdf", regimento: true },
+    { data: "2024-05-16", titulo: "Assembleia Geral Extraordinária — 16/05/2024", resumo: "Vencimento da cota condominial passa para o dia 15 de cada mês, a partir de junho/2024 (unanimidade). Equipamentos do playground aprovados com recursos do caixa (unanimidade). Equipamentos da academia aprovados (24 votos), com cota extra de R$ 4.620,00 por unidade em 10 parcelas de R$ 462,00, a partir de junho/2024. Não altera o Regimento.", arquivo: "docs/atas/age-2024-05-16.pdf", regimento: false },
+    { data: "2023-10-09", titulo: "Assembleia Geral Extraordinária — 09/10/2023", resumo: "Teto de R$ 50.000 para câmeras, controle de acesso facial, interfones e alarmes (unanimidade). Aprovado o texto final do Regimento Interno, com 194 artigos, com votação separada dos artigos que geraram discussão (7º, 45, 81, 109, 110, 112, 114, 127, 128, 131, 142, 152, 153, 155 e 166); os demais foram homologados. É a ata que aprovou o Regimento hoje publicado.", arquivo: "docs/atas/age-2023-10-09.pdf", regimento: true },
+    { data: "2024-03-12", titulo: "Assembleia Geral Extraordinária — 12/03/2024", resumo: "Reajuste de 6,93% na cota, a partir de abril/2024 (11 votos e 1 abstenção). Ar-condicionado dos elevadores: funcionamento das 06h às 00h. Resíduos de animais: descarte centralizado na área pet. Adesão ao consórcio de energia Beberibe (unanimidade). Guarda-volumes nas garagens (empresa Parking Box, unanimidade). Bebedouros na academia, deck da piscina, salão gourmet e salão kids. Playground e protetores de condensadores: apresentados, sem deliberação. Sem alteração formal de artigo do Regimento.", arquivo: "docs/atas/age-2024-03-12.pdf", regimento: false }
   ],
+
 
   /* foto: "docs/fotos/nome.jpg" (opcional; cargo ASG = Auxiliar de Serviços Gerais). Sem foto, aparecem as iniciais. */
   funcionarios: [
@@ -61,7 +81,7 @@ window.DADOS = {
     { nome: "Aécio Soares da Silva", cargo: "Ronda", foto: "docs/fotos/aecio-soares-da-silva.jpg" },
     { nome: "Manuel Genilson Lucas da Silva", cargo: "ASG", foto: "docs/fotos/manuel-genilson-lucas-da-silva.jpg" },
     { nome: "Anderson Furtado da Silva", cargo: "Porteiro diurno", foto: "docs/fotos/anderson-furtado-da-silva.jpg" },
-    { nome: "Carlos André Rodrigues", cargo: "Administração", foto: "docs/fotos/carlos-andre-rodrigues.jpg", whatsapp: "+55 85 9160-5055" }
+    { nome: "Carlos André Rodrigues", cargo: "Administração", foto: "docs/fotos/carlos-andre-rodrigues.jpg", whatsapp: "+55 85 99160-5055" }
     /* , { nome: "Nome Sobrenome", cargo: "Porteiro", foto: null } */
   ],
 
@@ -81,7 +101,31 @@ window.DADOS = {
      tipo "revoga": o artigo aparece como revogado.  Exemplo:
      { art: 81, tipo: "altera", em: "AGE de 17/06/2025", nota: "", texto: ["Novo caput...", "a) ...", "§1º ..."] },
      { art: 99, tipo: "revoga", em: "AGO de 10/03/2024" } */
-  alteracoes: [],
+  alteracoes: [
+    { art: 93, tipo: "acrescenta", em: "AGE de 17/06/2025", texto: ["§ 2º A entrada de prestador de serviço na garagem deverá ser autorizada pelo representante do apartamento contratante, ficando este responsável pela orientação do local adequado para estacionamento, bem como por qualquer infração a ser cometida."] },
+    { art: 45, tipo: "altera", em: "AGE de 26/03/2025", texto: ["As mudanças, assim como entregas e retiradas de grandes volumes, poderão ser realizadas das 08h às 12h e 13h às 18h, exceto domingos e feriados."] },
+    { art: 95, tipo: "acrescenta", em: "AGE de 03/11/2025", texto: ["Parágrafo Único. Independentemente do limite de velocidade, será considerada infração passível de notificação ou multa toda conduta que caracterize direção perigosa nas áreas comuns do condomínio, tais como: manobras bruscas, avanço repentino nas rampas ou curvas, desrespeito à sinalização interna, circulação com atenção reduzida e outras situações que coloquem em risco a segurança de pedestres, veículos ou estruturas do condomínio."] },
+    { art: 169, tipo: "acrescenta", em: "AGE de 03/11/2025", nota: "A ata designa este dispositivo como § 3º; foi numerado como § 4º porque o § 3º já existia.", texto: ["§ 4º Caso o prejuízo causado gere situação de emergência, afetando funcionalidade essencial ou segurança, conforme parecer do Conselho Consultivo, o condomínio fica autorizado a arcar com as despesas emergenciais, se necessário utilizando o fundo de reserva, para posterior ressarcimento pelo responsável."] },
+    { art: 161, tipo: "acrescenta", em: "AGO de 27/08/2024", nota: "A ata não traz a redação literal do dispositivo; o texto segue os termos aprovados e deve ser validado.", texto: ["Parágrafo Único. Para eventos de aniversariantes, será permitida mais de uma reserva por mês; as reservas adicionais aos moradores só serão permitidas mediante pagamento e deverão ser comprovadas junto à administração do condomínio."] },
+    { art: "37-A", apos: 37, tipo: "inclui", em: "AGE de 03/11/2025", nota: "Redação elaborada a partir da ata; a validar.", texto: ["As películas aplicadas nas janelas e varandas das unidades deverão ter transparência de 70% (setenta por cento). Os condôminos que possuírem películas mais escuras deverão substituí-las, a fim de adequar-se ao padrão aprovado e preservar a uniformidade visual da fachada do condomínio."] },
+    { art: "87-A", apos: 87, tipo: "inclui", em: "AGE de 12/03/2024", nota: "Redação elaborada a partir da ata; a validar.", texto: ["Os aparelhos de ar-condicionado dos elevadores funcionarão das 06h às 00h. Caso o custo de manutenção tenha aumento significativo, será convocada nova assembleia para reavaliar o horário."] },
+    { art: "124-A", apos: 124, tipo: "inclui", em: "AGE de 12/03/2024 e AGE de 17/06/2025", nota: "Redação elaborada a partir das atas; a validar.", texto: ["Os resíduos de animais de estimação deverão ser descartados nos pontos de coleta destinados a esse fim: o do Espaço Pet e o localizado mais próximo à portaria, não sendo permitido o descarte nas demais lixeiras do condomínio."] },
+    { art: 181, tipo: "altera", em: "AGE de 12/05/2026", texto: [
+      "Considera-se reincidência a nova infração ao mesmo dispositivo deste Regimento praticada pela mesma unidade no prazo de 12 (doze) meses contados da data em que a penalidade anterior se tornar definitiva, assim entendida aquela contra a qual não caiba mais recurso na esfera condominial.",
+      "§ 1º Em caso de reincidência, a multa será aplicada de forma progressiva sobre o valor base previsto para a infração, nos seguintes termos:",
+      "I – 1ª reincidência: dobro da multa;",
+      "II – 2ª reincidência: triplo da multa;",
+      "III – 3ª reincidência: quádruplo da multa;",
+      "IV – 4ª reincidência: quíntuplo da multa;",
+      "V – 5ª reincidência e seguintes: ao valor da reincidência anterior soma-se o valor base da infração a cada nova ocorrência.",
+      "§ 2º A aplicação de multa por reincidência não impede a adoção de outras medidas administrativas ou judiciais cabíveis.",
+      "§ 3º Decorrido o prazo de 12 (doze) meses sem nova infração ao mesmo dispositivo, nova ocorrência será tratada como primeira reincidência, independentemente do histórico anterior da unidade.",
+      "§ 4º Sem prejuízo da aplicação da gradação prevista neste artigo, nos casos de conduta considerada grave ou antissocial, o Síndico, após parecer do Conselho Consultivo, poderá decidir pela aplicação de multa em valor superior aos patamares progressivos estabelecidos, observado o limite legal aplicável."
+    ] },
+    { art: "181-A", apos: 181, tipo: "inclui", em: "AGE de 12/05/2026", texto: [
+      "Fica autorizada a utilização do fundo de reserva para custeio de despesas processuais judiciais e extrajudiciais consideradas emergenciais e de interesse coletivo do condomínio, desde que previamente justificadas pelo Síndico e submetidas à ciência do Conselho Consultivo, devendo os valores utilizados serem posteriormente recompostos ao fundo, conforme deliberação assemblear."
+    ] }
+  ],
 
   /* situacao: "Planejada", "Em andamento" ou "Concluída". progresso: 0 a 100. */
   reformas: [

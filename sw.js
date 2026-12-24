@@ -1,7 +1,7 @@
 /* Living Garden — service worker. Atualização automática e silenciosa:
    a cada versão nova, mude VERSAO; o aparelho troca sozinho no próximo abrir. */
-const VERSAO='lg-proposta-v29';
-const BASE=['./','index.html','dados.js','regimento.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
+const VERSAO='lg-proposta-v38';
+const BASE=['./','index.html','dados.js','regimento.js','convencao.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
